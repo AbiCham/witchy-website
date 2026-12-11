@@ -611,3 +611,47 @@ footer {
     }
 
 }
+
+/* TAROT ILLUSTRATIONS */
+
+.tarot-card {
+    min-height: 270px;
+    padding: 18px 12px;
+}
+
+.tarot-card-image {
+    width: 100%;
+    max-width: 125px;
+    height: 175px;
+
+    object-fit: contain;
+
+    border: 2px solid #d4af37;
+    border-radius: 5px;
+
+    background: #f8f0ff;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.tarot-detail-image {
+    display: block;
+
+    width: 190px;
+    max-width: 100%;
+
+    height: auto;
+
+    margin: 20px auto;
+
+    border: 3px solid #c5a05a;
+    border-radius: 9px;
+
+    box-shadow: 0 8px 20px rgba(48,33,63,0.2);
+}
+
+@media (max-width: 600px) {
+    .tarot-card-image {
+        height: 145px;
+    }
+}

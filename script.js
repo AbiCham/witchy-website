@@ -243,6 +243,41 @@ const tarotCards = [
 
 
 /* =========================
+   TAROT CARD IMAGES
+========================= */
+
+const tarotImageFiles = [
+    "00 Fool.png",
+    "01 Magician.png",
+    "02 High Priestess.png",
+    "03 Empress.png",
+    "04 Emperor.png",
+    "05 Hierophant.png",
+    "06 Lovers.png",
+    "07 Chariot.png",
+    "08 Strength.png",
+    "09 Hermit.png",
+    "10 Wheel of Fortune.png",
+    "11 Justice.png",
+    "12 Hanged Man.png",
+    "13 Death.png",
+    "14 Temperance.png",
+    "15 Devil.png",
+    "16 The Tower.png",
+    "17 Star.png",
+    "18 Moon.png",
+    "19 Sun.png",
+    "20 Judgement.png",
+    "21 World.png"
+];
+
+tarotCards.forEach(function(card) {
+    card.image =
+        "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+        encodeURIComponent(tarotImageFiles[card.number]);
+});
+
+/* =========================
    5. DISPLAY TAROT LIBRARY
 ========================= */
 
@@ -275,7 +310,12 @@ function showTarotLibrary(searchTerm = "") {
                     <button class="tarot-card"
                         data-card-number="${card.number}">
                         <span class="tarot-number">${card.number}</span>
-                        <span class="tarot-symbol">✧</span>
+                        <img
+    class="tarot-card-image"
+    src="${card.image}"
+    alt="${card.name}"
+    loading="lazy"
+>
                         <strong>${card.name}</strong>
                     </button>
                 `;
@@ -328,6 +368,12 @@ function showTarotDetails() {
         <div class="tarot-detail-card">
 
             <h3>${card.name}</h3>
+
+<img
+    class="tarot-detail-image"
+    src="${card.image}"
+    alt="${card.name}"
+>
 
             <p class="tarot-number">Major Arcana ${card.number}</p>
 
