@@ -275,3 +275,73 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================
+   INTERACTIVE GRIMOIRE
+========================= */
+
+.grimoire-menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 40px 0 30px;
+}
+
+.grimoire-tab {
+    padding: 14px 22px;
+    background: #30203d;
+    border: 1px solid #b9a2d050;
+    border-radius: 30px;
+    color: #f0e5dc;
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.grimoire-tab:hover {
+    border-color: #c9a96e;
+    color: #c9a96e;
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px #c9a96e40;
+}
+
+.grimoire-tab.active {
+    background: #c9a96e;
+    color: #180e20;
+    border-color: #c9a96e;
+}
+
+.grimoire-content {
+    max-width: 700px;
+    min-height: 200px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #30203d80;
+    border: 1px solid #b9a2d050;
+    border-radius: 18px;
+    animation: appear 0.6s ease;
+}
+
+.grimoire-content h3 {
+    color: #c9a96e;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.grimoire-content p {
+    line-height: 1.8;
+    color: #c7b9cc;
+}
+
+@media (max-width: 600px) {
+    .grimoire-content {
+        padding: 25px;
+    }
+
+    .grimoire-tab {
+        font-size: 12px;
+        padding: 12px 16px;
+    }
+}
