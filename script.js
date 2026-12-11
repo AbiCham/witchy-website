@@ -1,5 +1,7 @@
 
-// CREATE THE STARS
+/* =========================
+   1. ANIMATED STARS
+========================= */
 
 const starContainer = document.getElementById("stars");
 
@@ -7,7 +9,7 @@ for (let i = 0; i < 100; i++) {
     const star = document.createElement("span");
 
     star.classList.add("star");
-    star.innerHTML = "✦";
+    star.textContent = "✦";
 
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
@@ -19,7 +21,9 @@ for (let i = 0; i < 100; i++) {
 }
 
 
-// RANDOM WISDOM
+/* =========================
+   2. RANDOM WISDOM
+========================= */
 
 const quotes = [
     "As above, so below.",
@@ -33,32 +37,44 @@ const quotes = [
 const quoteButton = document.getElementById("quoteButton");
 const quoteDisplay = document.getElementById("quote");
 
-quoteButton.addEventListener("click", function() {
-    const randomIndex = Math.floor(Math.random() * quotes.length);
+if (quoteButton && quoteDisplay) {
 
-    quoteDisplay.textContent = quotes[randomIndex];
-});
+    quoteButton.addEventListener("click", function() {
 
-// INTERACTIVE GRIMOIRE
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+
+        quoteDisplay.textContent = quotes[randomIndex];
+
+    });
+
+}
+
+
+/* =========================
+   3. GRIMOIRE CONTENT
+========================= */
 
 const grimoireData = {
+
     herbs: {
         title: "🌿 Herbs & Plants",
-        description: "Explore the fascinating world of herbs, their history, traditional uses and folklore.",
+        description: "Discover plants, their history and folklore.",
         entries: [
-            "Lavender – traditionally associated with calm and relaxation.",
-            "Rosemary – traditionally associated with remembrance.",
-            "Chamomile – traditionally associated with peace."
+            ["Lavender", "Traditionally associated with calm and relaxation."],
+            ["Rosemary", "Traditionally associated with remembrance."],
+            ["Chamomile", "Traditionally associated with peace."],
+            ["Rose", "Often associated with love and beauty."]
         ]
     },
 
     tarot: {
         title: "🔮 Tarot",
-        description: "A place to explore tarot cards and their symbolism.",
+        description: "Explore tarot cards and their symbolism.",
         entries: [
-            "The Fool – new beginnings and possibilities.",
-            "The Magician – creativity and resourcefulness.",
-            "The High Priestess – intuition and mystery."
+            ["The Fool", "New beginnings and possibilities."],
+            ["The Magician", "Creativity and resourcefulness."],
+            ["The High Priestess", "Intuition and mystery."],
+            ["The Empress", "Nurturing, abundance and creativity."]
         ]
     },
 
@@ -66,44 +82,70 @@ const grimoireData = {
         title: "🌙 Moon Magic",
         description: "Explore the different phases of the moon.",
         entries: [
-            "New Moon – reflection and new intentions.",
-            "Full Moon – reflection and completion.",
-            "Waxing Moon – growth and development."
+            ["New Moon", "Reflection and setting intentions."],
+            ["Waxing Moon", "Growth and development."],
+            ["Full Moon", "Reflection and completion."],
+            ["Waning Moon", "Release and letting go."]
         ]
     },
 
     spells: {
         title: "🕯️ Spells & Rituals",
-        description: "Your personal space for documenting rituals and intentions.",
+        description: "A personal space for documenting your rituals and intentions.",
         entries: [
-            "Write down your intentions.",
-            "Record your experiences.",
-            "Reflect on what you have learned."
+            ["Intentions", "Write down what you hope to focus on."],
+            ["Cleansing", "Explore different symbolic cleansing practices."],
+            ["Protection", "Document your personal protection rituals."],
+            ["Reflection", "Record your experiences and thoughts."]
         ]
     }
+
 };
 
+
+/* =========================
+   4. MAKE GRIMOIRE BUTTONS WORK
+========================= */
+
 const tabs = document.querySelectorAll(".grimoire-tab");
+
 const content = document.getElementById("grimoire-content");
+
 
 tabs.forEach(function(tab) {
 
     tab.addEventListener("click", function() {
 
+        // Find the selected category
         const category = tab.dataset.category;
+
         const selected = grimoireData[category];
 
+        // Remove active styling from all buttons
         tabs.forEach(function(button) {
             button.classList.remove("active");
         });
 
+        // Highlight the clicked button
         tab.classList.add("active");
 
+        // Create the content
         content.innerHTML = `
             <h3>${selected.title}</h3>
+
             <p>${selected.description}</p>
-            <ul>
-                ${selected.entries.map(entry => `<li>${entry}</li>`).join("")}
+
+            <ul class="grimoire-list">
+
+                ${selected.entries.map(function(entry) {
+                    return `
+                        <li>
+                            <strong>${entry[0]}</strong>
+                            <p>${entry[1]}</p>
+                        </li>
+                    `;
+                }).join("")}
+
             </ul>
         `;
 
