@@ -1,4 +1,4 @@
-
+alert("JavaScript is connected!");
 /* =========================
    1. ANIMATED STARS
 ========================= */
