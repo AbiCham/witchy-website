@@ -1,23 +1,32 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Enchanted Grimoire</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
 </head>
 
 <body>
 
+    <!-- ANIMATED STARS -->
     <div id="stars"></div>
 
+
+    <!-- NAVIGATION -->
     <header>
+
         <nav>
+
             <div class="logo">☽ My Grimoire</div>
 
             <div class="nav-links">
@@ -26,15 +35,22 @@
                 <a href="#interests">Interests</a>
                 <a href="#grimoire">Grimoire</a>
             </div>
+
         </nav>
+
     </header>
+
 
     <main>
 
+
+        <!-- HOME SECTION -->
         <section id="home" class="hero">
+
             <p class="subtitle">✧ A little corner of magic ✧</p>
 
-            <h1>Welcome to My<br>
+            <h1>
+                Welcome to My<br>
                 <span>Enchanted World</span>
             </h1>
 
@@ -48,9 +64,14 @@
             </a>
 
             <div class="moon">☾</div>
+
         </section>
 
+
+
+        <!-- ABOUT SECTION -->
         <section id="about" class="section">
+
             <h2>About Me</h2>
 
             <p>
@@ -58,83 +79,117 @@
                 Here I collect my thoughts, explore my interests
                 and document my journey.
             </p>
+
         </section>
 
+
+
+        <!-- INTERESTS SECTION -->
         <section id="interests" class="section">
+
             <h2>My Interests</h2>
+
+            <p>
+                Some of the things that inspire my curiosity.
+            </p>
 
             <div class="cards">
 
                 <div class="card">
                     <span>🌙</span>
                     <h3>Moon Magic</h3>
-                    <p>Exploring moon phases and their meanings.</p>
+                    <p>
+                        Exploring moon phases and their meanings.
+                    </p>
                 </div>
 
                 <div class="card">
                     <span>🔮</span>
                     <h3>Tarot</h3>
-                    <p>Learning symbolism and interpreting cards.</p>
+                    <p>
+                        Learning symbolism and interpreting cards.
+                    </p>
                 </div>
 
                 <div class="card">
                     <span>🌿</span>
                     <h3>Herbs</h3>
-                    <p>Discovering plants and their folklore.</p>
+                    <p>
+                        Discovering plants and their folklore.
+                    </p>
                 </div>
 
             </div>
+
         </section>
 
-        
-<section id="grimoire" class="section">
 
-    <h2>My Grimoire</h2>
 
-    <p>
-        A little library of knowledge, magic and discovery.
-    </p>
+        <!-- GRIMOIRE SECTION -->
+        <section id="grimoire" class="section">
 
-    <div class="grimoire-menu">
+            <h2>My Grimoire</h2>
 
-        <button class="grimoire-tab active" data-category="herbs">
-            🌿 Herbs
-        </button>
+            <p>
+                A little library of knowledge, magic and discovery.
+            </p>
 
-        <button class="grimoire-tab" data-category="tarot">
-            🔮 Tarot
-        </button>
 
-        <button class="grimoire-tab" data-category="moon">
-            🌙 Moon Magic
-        </button>
+            <!-- GRIMOIRE CATEGORY BUTTONS -->
+            <div class="grimoire-menu">
 
-        <button class="grimoire-tab" data-category="spells">
-            🕯️ Spells
-        </button>
+                <button class="grimoire-tab active" data-category="herbs">
+                    🌿 Herbs
+                </button>
 
-    </div>
+                <button class="grimoire-tab" data-category="tarot">
+                    🔮 Tarot
+                </button>
 
-    <div id="grimoire-content" class="grimoire-content">
+                <button class="grimoire-tab" data-category="moon">
+                    🌙 Moon Magic
+                </button>
 
-        <h3>Herbs & Plants</h3>
+                <button class="grimoire-tab" data-category="spells">
+                    🕯️ Spells & Rituals
+                </button>
 
-        <p>
-            Welcome to your herbal collection.
-            Discover plants, their history and folklore.
-        </p>
+            </div>
 
-    </div>
 
-</section>
+            <!-- GRIMOIRE CONTENT -->
+            <div id="grimoire-content" class="grimoire-content">
+
+                <h3>🌿 Herbs & Plants</h3>
+
+                <p>
+                    Welcome to your herbal collection.
+                    Discover plants, their history and folklore.
+                </p>
+
+            </div>
+
+        </section>
+
 
     </main>
 
+
+
+    <!-- FOOTER -->
     <footer>
-        <p>Made with magic and a little bit of code ☾</p>
+
+        <p>
+            Made with magic and a little bit of code ☾
+        </p>
+
     </footer>
 
+
+
+    <!-- JAVASCRIPT -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
