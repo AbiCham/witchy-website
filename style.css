@@ -370,3 +370,244 @@ footer {
 .grimoire-list li p {
     margin-top: 5px;
 }
+
+/* =========================
+   TAROT LIBRARY
+========================= */
+
+/* Search bar */
+
+#tarot-search {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 25px auto;
+    padding: 14px 18px;
+
+    background: #f8f2ff;
+    color: #38264b;
+
+    border: 2px solid #c5a5df;
+    border-radius: 25px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+#tarot-search:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+}
+
+#tarot-search::placeholder {
+    color: #967ca9;
+}
+
+
+/* Tarot card grid */
+
+.tarot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+
+/* Individual tarot cards */
+
+.tarot-card {
+    position: relative;
+
+    min-height: 210px;
+    padding: 20px 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    background: linear-gradient(
+        145deg,
+        #49335f,
+        #30213f
+    );
+
+    color: #f8eaff;
+
+    border: 2px solid #c5a05a;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(30, 15, 45, 0.2);
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+
+/* Gold inner border */
+
+.tarot-card::before {
+    content: "";
+    position: absolute;
+
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+
+    border: 1px solid rgba(226, 195, 132, 0.55);
+    border-radius: 7px;
+
+    pointer-events: none;
+}
+
+
+/* Hover effect */
+
+.tarot-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #f5d98b;
+
+    box-shadow:
+        0 10px 25px rgba(30, 15, 45, 0.3),
+        0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+
+/* Card number */
+
+.tarot-number {
+    font-size: 13px;
+    color: #e7c982;
+    letter-spacing: 2px;
+}
+
+
+/* Mystical symbol */
+
+.tarot-symbol {
+    font-size: 55px;
+    color: #e8c98a;
+
+    text-shadow: 0 0 15px rgba(232, 201, 138, 0.5);
+
+    transition: transform 0.4s ease;
+}
+
+.tarot-card:hover .tarot-symbol {
+    transform: rotate(15deg) scale(1.15);
+}
+
+
+/* Card name */
+
+.tarot-card strong {
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #fff3dc;
+}
+
+
+/* =========================
+   TAROT CARD DETAILS
+========================= */
+
+.tarot-detail-card {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 30px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #f8f0ff,
+        #eee0fa
+    );
+
+    border: 2px solid #c5a05a;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(48, 33, 63, 0.15);
+}
+
+.tarot-detail-card h3 {
+    color: #49335f;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.tarot-detail-card h4 {
+    color: #75528e;
+    margin-top: 25px;
+    font-size: 18px;
+}
+
+.tarot-detail-card p {
+    color: #49335f;
+    line-height: 1.8;
+}
+
+
+/* Upright and reversed buttons */
+
+.tarot-switch {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.tarot-switch button {
+    padding: 11px 22px;
+
+    background: #e4d3f2;
+    color: #49335f;
+
+    border: 1px solid #b99acb;
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.tarot-switch button:hover,
+.tarot-switch button.active {
+    background: #49335f;
+    color: #fff3dc;
+    border-color: #d4af37;
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+    .tarot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .tarot-card {
+        min-height: 175px;
+        padding: 16px 8px;
+    }
+
+    .tarot-symbol {
+        font-size: 42px;
+    }
+
+    .tarot-detail-card {
+        padding: 20px;
+    }
+
+}
