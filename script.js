@@ -54,6 +54,11 @@ if (quoteButton && quoteDisplay) {
    3. GRIMOIRE CONTENT
 ========================= */
 
+
+/* =========================
+   3. GRIMOIRE CONTENT
+========================= */
+
 const grimoireData = {
 
     herbs: {
@@ -68,14 +73,8 @@ const grimoireData = {
     },
 
     tarot: {
-        title: "🔮 Tarot",
-        description: "Explore tarot cards and their symbolism.",
-        entries: [
-            ["The Fool", "New beginnings and possibilities."],
-            ["The Magician", "Creativity and resourcefulness."],
-            ["The High Priestess", "Intuition and mystery."],
-            ["The Empress", "Nurturing, abundance and creativity."]
-        ]
+        title: "🔮 Tarot Library",
+        description: "Explore the 22 cards of the Major Arcana."
     },
 
     moon: {
@@ -94,7 +93,7 @@ const grimoireData = {
         description: "A personal space for documenting your rituals and intentions.",
         entries: [
             ["Intentions", "Write down what you hope to focus on."],
-            ["Cleansing", "Explore different symbolic cleansing practices."],
+            ["Cleansing", "Explore symbolic cleansing practices."],
             ["Protection", "Document your personal protection rituals."],
             ["Reflection", "Record your experiences and thoughts."]
         ]
@@ -104,32 +103,292 @@ const grimoireData = {
 
 
 /* =========================
-   4. MAKE GRIMOIRE BUTTONS WORK
+   4. TAROT CARD DATABASE
+========================= */
+
+const tarotCards = [
+    {
+        name: "The Fool",
+        number: 0,
+        upright: "New beginnings, adventure, spontaneity and taking a leap of faith.",
+        reversed: "Recklessness, hesitation, fear of the unknown and poor planning."
+    },
+    {
+        name: "The Magician",
+        number: 1,
+        upright: "Manifestation, creativity, confidence and using your abilities.",
+        reversed: "Untapped potential, manipulation and lack of focus."
+    },
+    {
+        name: "The High Priestess",
+        number: 2,
+        upright: "Intuition, inner wisdom, mystery and spiritual awareness.",
+        reversed: "Ignoring intuition, secrets and inner confusion."
+    },
+    {
+        name: "The Empress",
+        number: 3,
+        upright: "Abundance, nurturing, fertility, beauty and creativity.",
+        reversed: "Creative blocks, neglecting yourself and dependence."
+    },
+    {
+        name: "The Emperor",
+        number: 4,
+        upright: "Structure, authority, stability, leadership and discipline.",
+        reversed: "Rigidity, control, stubbornness and lack of discipline."
+    },
+    {
+        name: "The Hierophant",
+        number: 5,
+        upright: "Tradition, spiritual learning, shared beliefs and guidance.",
+        reversed: "Questioning tradition, independence and unconventional beliefs."
+    },
+    {
+        name: "The Lovers",
+        number: 6,
+        upright: "Love, harmony, meaningful choices and connection.",
+        reversed: "Disharmony, imbalance and difficult relationship choices."
+    },
+    {
+        name: "The Chariot",
+        number: 7,
+        upright: "Determination, ambition, control and moving forward.",
+        reversed: "Lack of direction, aggression and loss of control."
+    },
+    {
+        name: "Strength",
+        number: 8,
+        upright: "Courage, patience, compassion and inner strength.",
+        reversed: "Self-doubt, insecurity and feeling overwhelmed."
+    },
+    {
+        name: "The Hermit",
+        number: 9,
+        upright: "Introspection, solitude, reflection and inner guidance.",
+        reversed: "Isolation, loneliness and avoiding self-reflection."
+    },
+    {
+        name: "Wheel of Fortune",
+        number: 10,
+        upright: "Change, cycles, turning points and unexpected opportunities.",
+        reversed: "Resistance to change, delays and feeling out of control."
+    },
+    {
+        name: "Justice",
+        number: 11,
+        upright: "Truth, fairness, accountability and balanced decisions.",
+        reversed: "Unfairness, dishonesty and avoiding responsibility."
+    },
+    {
+        name: "The Hanged Man",
+        number: 12,
+        upright: "Patience, surrender, new perspectives and letting go.",
+        reversed: "Stagnation, resistance and unnecessary delays."
+    },
+    {
+        name: "Death",
+        number: 13,
+        upright: "Transformation, endings, transitions and new beginnings.",
+        reversed: "Resistance to change, fear and holding on to the past."
+    },
+    {
+        name: "Temperance",
+        number: 14,
+        upright: "Balance, moderation, patience and harmony.",
+        reversed: "Imbalance, excess and lack of moderation."
+    },
+    {
+        name: "The Devil",
+        number: 15,
+        upright: "Attachments, temptation, unhealthy patterns and materialism.",
+        reversed: "Breaking free, reclaiming power and recognising unhealthy patterns."
+    },
+    {
+        name: "The Tower",
+        number: 16,
+        upright: "Sudden change, revelation, upheaval and breaking old structures.",
+        reversed: "Avoiding change, delayed upheaval and fear of letting go."
+    },
+    {
+        name: "The Star",
+        number: 17,
+        upright: "Hope, healing, inspiration and renewed faith.",
+        reversed: "Discouragement, self-doubt and loss of hope."
+    },
+    {
+        name: "The Moon",
+        number: 18,
+        upright: "Dreams, intuition, uncertainty and the subconscious.",
+        reversed: "Confusion clearing, hidden truths and facing fears."
+    },
+    {
+        name: "The Sun",
+        number: 19,
+        upright: "Joy, success, positivity, confidence and vitality.",
+        reversed: "Temporary setbacks, unrealistic optimism and low energy."
+    },
+    {
+        name: "Judgement",
+        number: 20,
+        upright: "Awakening, reflection, forgiveness and important realisations.",
+        reversed: "Self-doubt, avoiding reflection and refusing to learn."
+    },
+    {
+        name: "The World",
+        number: 21,
+        upright: "Completion, achievement, fulfilment and new chapters.",
+        reversed: "Lack of closure, unfinished goals and delays."
+    }
+];
+
+
+/* =========================
+   5. DISPLAY TAROT LIBRARY
+========================= */
+
+const content = document.getElementById("grimoire-content");
+
+let selectedTarotCard = 0;
+let tarotOrientation = "upright";
+
+
+function showTarotLibrary(searchTerm = "") {
+
+    const filteredCards = tarotCards.filter(function(card) {
+        return card.name.toLowerCase().includes(searchTerm.toLowerCase());
+    });
+
+    content.innerHTML = `
+        <h3>🔮 Tarot Library</h3>
+
+        <p>Discover the symbolism and meanings of the Major Arcana.</p>
+
+        <input
+            type="text"
+            id="tarot-search"
+            placeholder="Search for a tarot card..."
+        >
+
+        <div class="tarot-grid">
+            ${filteredCards.map(function(card) {
+                return `
+                    <button class="tarot-card"
+                        data-card-number="${card.number}">
+                        <span class="tarot-number">${card.number}</span>
+                        <span class="tarot-symbol">✧</span>
+                        <strong>${card.name}</strong>
+                    </button>
+                `;
+            }).join("")}
+        </div>
+
+        <div id="tarot-details"></div>
+    `;
+
+    const searchInput = document.getElementById("tarot-search");
+
+    searchInput.addEventListener("input", function() {
+        showTarotLibrary(this.value);
+    });
+
+    const cardButtons = document.querySelectorAll(".tarot-card");
+
+    cardButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            selectedTarotCard = Number(this.dataset.cardNumber);
+
+            tarotOrientation = "upright";
+
+            showTarotDetails();
+
+        });
+
+    });
+
+}
+
+
+function showTarotDetails() {
+
+    const card = tarotCards.find(function(item) {
+        return item.number === selectedTarotCard;
+    });
+
+    const details = document.getElementById("tarot-details");
+
+    if (!card || !details) return;
+
+    const meaning = tarotOrientation === "upright"
+        ? card.upright
+        : card.reversed;
+
+    details.innerHTML = `
+        <div class="tarot-detail-card">
+
+            <h3>${card.name}</h3>
+
+            <p class="tarot-number">Major Arcana ${card.number}</p>
+
+            <div class="tarot-switch">
+                <button id="upright-button"
+                    class="${tarotOrientation === "upright" ? "active" : ""}">
+                    Upright
+                </button>
+
+                <button id="reversed-button"
+                    class="${tarotOrientation === "reversed" ? "active" : ""}">
+                    Reversed
+                </button>
+            </div>
+
+            <h4>${tarotOrientation === "upright" ? "Upright Meaning" : "Reversed Meaning"}</h4>
+
+            <p>${meaning}</p>
+
+        </div>
+    `;
+
+    document.getElementById("upright-button").addEventListener("click", function() {
+        tarotOrientation = "upright";
+        showTarotDetails();
+    });
+
+    document.getElementById("reversed-button").addEventListener("click", function() {
+        tarotOrientation = "reversed";
+        showTarotDetails();
+    });
+
+}
+
+
+/* =========================
+   6. MAKE GRIMOIRE BUTTONS WORK
 ========================= */
 
 const tabs = document.querySelectorAll(".grimoire-tab");
-
-const content = document.getElementById("grimoire-content");
 
 
 tabs.forEach(function(tab) {
 
     tab.addEventListener("click", function() {
 
-        // Find the selected category
         const category = tab.dataset.category;
 
         const selected = grimoireData[category];
 
-        // Remove active styling from all buttons
         tabs.forEach(function(button) {
             button.classList.remove("active");
         });
 
-        // Highlight the clicked button
         tab.classList.add("active");
 
-        // Create the content
+        if (category === "tarot") {
+            showTarotLibrary();
+            return;
+        }
+
         content.innerHTML = `
             <h3>${selected.title}</h3>
 
