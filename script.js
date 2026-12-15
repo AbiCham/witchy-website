@@ -560,3 +560,4 @@ tabs.forEach(function(tab) {
     });
 
 });
+console.log(minorArcanaCards[0].upright);
