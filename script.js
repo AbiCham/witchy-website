@@ -107,12 +107,28 @@ const grimoireData = {
 ========================= */
 
 const tarotCards = [
-    {
-        name: "The Fool",
-        number: 0,
-        upright: "New beginnings, adventure, spontaneity and taking a leap of faith.",
-        reversed: "Recklessness, hesitation, fear of the unknown and poor planning."
+    
+{
+    name: "The Fool",
+    number: 0,
+
+    upright: {
+        general: "New beginnings, adventure, spontaneity and taking a leap of faith.",
+        love: "A new romance, exciting possibilities or approaching love with an open heart.",
+        career: "A fresh career opportunity, starting a new project or taking a chance on an unfamiliar path.",
+        feelings: "Someone feels curious, excited and open to discovering where things might go.",
+        advice: "Embrace new experiences. Trust yourself, but remember to look before you leap."
     },
+
+    reversed: {
+        general: "Recklessness, hesitation, fear of the unknown and poor planning.",
+        love: "Fear of commitment, emotional immaturity or entering a relationship without thinking things through.",
+        career: "Poor planning, missed opportunities or taking unnecessary risks at work.",
+        feelings: "Someone may feel uncertain, hesitant or afraid of taking the next step.",
+        advice: "Slow down and think about the consequences before making a decision."
+    }
+},
+
     {
         name: "The Magician",
         number: 1,
