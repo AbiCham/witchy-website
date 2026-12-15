@@ -427,6 +427,9 @@ function showTarotDetails() {
     const meaning = tarotOrientation === "upright"
         ? card.upright
         : card.reversed;
+    console.log("Selected card:", card);
+console.log("Meaning:", meaning);
+console.log("Meaning type:", typeof meaning);
 
     const isDetailedMeaning = typeof meaning === "object";
 
