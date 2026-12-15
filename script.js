@@ -275,15 +275,7 @@ tarotCards.forEach(function(card) {
         "https://commons.wikimedia.org/wiki/Special:FilePath/" +
         encodeURIComponent(tarotImageFiles[card.number]);
 });
-allTarotCards.forEach(function(card) {
-    if (card.arcana === "major") {
-        const originalCard = tarotCards.find(function(original) {
-            return original.number === card.number;
-        });
 
-        card.image = originalCard.image;
-    }
-});
 const allTarotCards = [
     ...tarotCards.map(card => ({
         ...card,
