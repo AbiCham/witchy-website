@@ -240,7 +240,15 @@ const tarotCards = [
         reversed: "Lack of closure, unfinished goals and delays."
     }
 ];
-
+const allTarotCards = [
+    ...tarotCards.map(card => ({
+        ...card,
+        id: "major-" + card.number,
+        arcana: "major",
+        suit: "Major Arcana"
+    })),
+    ...minorArcanaCards
+];
 
 /* =========================
    TAROT CARD IMAGES
@@ -281,79 +289,135 @@ tarotCards.forEach(function(card) {
    5. DISPLAY TAROT LIBRARY
 ========================= */
 
+
 const content = document.getElementById("grimoire-content");
 
-let selectedTarotCard = 0;
+let selectedTarotCard = null;
 let tarotOrientation = "upright";
+let tarotSearchTerm = "";
+let tarotFilter = "all";
 
 
 function showTarotLibrary(searchTerm = "") {
 
-    const filteredCards = tarotCards.filter(function(card) {
-        return card.name.toLowerCase().includes(searchTerm.toLowerCase());
+    tarotSearchTerm = searchTerm;
+
+    const filteredCards = allTarotCards.filter(function(card) {
+
+        const matchesSearch = card.name.toLowerCase()
+            .includes(searchTerm.toLowerCase());
+
+        const matchesFilter =
+            tarotFilter === "all" ||
+            (tarotFilter === "major" && card.arcana === "major") ||
+            card.suit === tarotFilter;
+
+        return matchesSearch && matchesFilter;
+
     });
 
     content.innerHTML = `
         <h3>🔮 Tarot Library</h3>
 
-        <p>Discover the symbolism and meanings of the Major Arcana.</p>
+        <p>Explore all 78 tarot cards and discover their meanings.</p>
 
         <input
             type="text"
             id="tarot-search"
             placeholder="Search for a tarot card..."
+            value="${searchTerm}"
         >
 
+        <div class="tarot-filters">
+            <button data-filter="all">All Cards</button>
+            <button data-filter="major">Major Arcana</button>
+            <button data-filter="Cups">Cups</button>
+            <button data-filter="Wands">Wands</button>
+            <button data-filter="Swords">Swords</button>
+            <button data-filter="Pentacles">Pentacles</button>
+        </div>
+
+        <p>${filteredCards.length} cards found</p>
+
         <div class="tarot-grid">
+
             ${filteredCards.map(function(card) {
+
+                const cardNumber = card.number !== undefined
+                    ? card.number
+                    : card.rank;
+
                 return `
                     <button class="tarot-card"
-                        data-card-number="${card.number}">
-                        <span class="tarot-number">${card.number}</span>
-                        <img
-    class="tarot-card-image"
-    src="${card.image}"
-    alt="${card.name}"
-    loading="lazy"
->
+                        data-card-id="${card.id}">
+
+                        <span class="tarot-number">
+                            ${cardNumber}
+                        </span>
+
+                        ${card.image ? `
+                            <img
+                                class="tarot-card-image"
+                                src="${card.image}"
+                                alt="${card.name}"
+                                loading="lazy"
+                            >
+                        ` : ""}
+
                         <strong>${card.name}</strong>
+
+                        <small>${card.suit || card.arcana}</small>
+
                     </button>
                 `;
+
             }).join("")}
+
         </div>
 
         <div id="tarot-details"></div>
     `;
 
-    const searchInput = document.getElementById("tarot-search");
+    document.getElementById("tarot-search")
+        .addEventListener("input", function() {
+            showTarotLibrary(this.value);
+        });
 
-    searchInput.addEventListener("input", function() {
-        showTarotLibrary(this.value);
-    });
+    document.querySelectorAll(".tarot-filters button")
+        .forEach(function(button) {
 
-    const cardButtons = document.querySelectorAll(".tarot-card");
+            button.addEventListener("click", function() {
 
-    cardButtons.forEach(function(button) {
+                tarotFilter = this.dataset.filter;
 
-        button.addEventListener("click", function() {
+                showTarotLibrary(tarotSearchTerm);
 
-            selectedTarotCard = Number(this.dataset.cardNumber);
-
-            tarotOrientation = "upright";
-
-            showTarotDetails();
+            });
 
         });
 
-    });
+    document.querySelectorAll(".tarot-card")
+        .forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                selectedTarotCard = this.dataset.cardId;
+
+                tarotOrientation = "upright";
+
+                showTarotDetails();
+
+            });
+
+        });
 
 }
 
 
 function showTarotDetails() {
 
-    const card = tarotCards.find(function(item) {
-        return item.number === selectedTarotCard;
+    const card = allTarotCards.find(function(item) {
+        return item.id === selectedTarotCard;
     });
 
     const details = document.getElementById("tarot-details");
@@ -364,20 +428,52 @@ function showTarotDetails() {
         ? card.upright
         : card.reversed;
 
+    const isDetailedMeaning = typeof meaning === "object";
+
+    const cardMeaning = isDetailedMeaning
+        ? `
+            <h4>General Meaning</h4>
+            <p>${meaning.general}</p>
+
+            <h4>❤️ Love</h4>
+            <p>${meaning.love}</p>
+
+            <h4>💼 Career</h4>
+            <p>${meaning.career}</p>
+
+            <h4>💭 Feelings</h4>
+            <p>${meaning.feelings}</p>
+
+            <h4>✨ Advice</h4>
+            <p>${meaning.advice}</p>
+        `
+        : `<p>${meaning}</p>`;
+
+    const cardNumber = card.number !== undefined
+        ? card.number
+        : card.rank;
+
     details.innerHTML = `
         <div class="tarot-detail-card">
 
             <h3>${card.name}</h3>
 
-<img
-    class="tarot-detail-image"
-    src="${card.image}"
-    alt="${card.name}"
->
+            ${card.image ? `
+                <img
+                    class="tarot-detail-image"
+                    src="${card.image}"
+                    alt="${card.name}"
+                >
+            ` : ""}
 
-            <p class="tarot-number">Major Arcana ${card.number}</p>
+            <p class="tarot-number">
+                ${card.arcana === "major"
+                    ? "Major Arcana " + cardNumber
+                    : card.suit + " · " + cardNumber}
+            </p>
 
             <div class="tarot-switch">
+
                 <button id="upright-button"
                     class="${tarotOrientation === "upright" ? "active" : ""}">
                     Upright
@@ -387,24 +483,31 @@ function showTarotDetails() {
                     class="${tarotOrientation === "reversed" ? "active" : ""}">
                     Reversed
                 </button>
+
             </div>
 
-            <h4>${tarotOrientation === "upright" ? "Upright Meaning" : "Reversed Meaning"}</h4>
+            <h4>
+                ${tarotOrientation === "upright"
+                    ? "Upright Meaning"
+                    : "Reversed Meaning"}
+            </h4>
 
-            <p>${meaning}</p>
+            ${cardMeaning}
 
         </div>
     `;
 
-    document.getElementById("upright-button").addEventListener("click", function() {
-        tarotOrientation = "upright";
-        showTarotDetails();
-    });
+    document.getElementById("upright-button")
+        .addEventListener("click", function() {
+            tarotOrientation = "upright";
+            showTarotDetails();
+        });
 
-    document.getElementById("reversed-button").addEventListener("click", function() {
-        tarotOrientation = "reversed";
-        showTarotDetails();
-    });
+    document.getElementById("reversed-button")
+        .addEventListener("click", function() {
+            tarotOrientation = "reversed";
+            showTarotDetails();
+        });
 
 }
 
