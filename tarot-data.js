@@ -948,11 +948,301 @@ const minorArcanaCards = [
         advice: "Do not use logic as an excuse to ignore emotions. Be mindful of how your words affect others."
     }
 },
-const minorArcanaCards = [
-    // Cups
-    // Wands
-    // Swords
-    // Pentacles
+
+{
+    id: "ace-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Ace",
+    name: "Ace of Pentacles",
+    upright: {
+        general: "A new opportunity for stability, prosperity, growth, and long-term success.",
+        love: "A promising new relationship or the opportunity to build a stable and secure connection.",
+        career: "A new job, educational opportunity, promotion, or financial beginning with long-term potential.",
+        feelings: "Someone may see you as a valuable person and want to build something meaningful with you.",
+        advice: "Recognize opportunities that offer long-term potential. Start building something solid."
+    },
+    reversed: {
+        general: "Missed opportunities, financial instability, delays, or unrealistic expectations.",
+        love: "A relationship may lack stability, commitment, or a solid foundation.",
+        career: "A delayed job opportunity, financial setback, or lack of planning.",
+        feelings: "Someone may be interested but unsure whether they can offer stability.",
+        advice: "Check your priorities and avoid rushing into opportunities that are not well grounded."
+    }
+},
+{
+    id: "two-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Two",
+    name: "Two of Pentacles",
+    upright: {
+        general: "Balance, adaptability, multitasking, and managing several responsibilities.",
+        love: "Trying to balance romance with other responsibilities or uncertainty about making time for a relationship.",
+        career: "Managing multiple projects, balancing work and personal life, or adapting to changing responsibilities.",
+        feelings: "Someone may be interested but struggling to balance their feelings with other priorities.",
+        advice: "Stay flexible, organize your priorities, and avoid taking on more than you can manage."
+    },
+    reversed: {
+        general: "Overwhelm, disorganization, imbalance, or struggling to manage responsibilities.",
+        love: "A relationship may be receiving inconsistent attention or becoming a source of stress.",
+        career: "Too many responsibilities, poor time management, or difficulty maintaining work-life balance.",
+        feelings: "Someone may feel overwhelmed and unable to give the connection proper attention.",
+        advice: "Simplify your responsibilities and decide what deserves your energy first."
+    }
+},
+{
+    id: "three-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Three",
+    name: "Three of Pentacles",
+    upright: {
+        general: "Teamwork, collaboration, learning, skill development, and building something through shared effort.",
+        love: "A relationship growing through cooperation, communication, and working toward shared goals.",
+        career: "Recognition for your skills, successful teamwork, training, or professional development.",
+        feelings: "Someone may admire your abilities and see potential for building something together.",
+        advice: "Be open to learning from others. Good results often come from cooperation."
+    },
+    reversed: {
+        general: "Poor teamwork, lack of recognition, disagreements, or not putting in enough effort.",
+        love: "A lack of cooperation, unequal effort, or difficulty working through relationship problems together.",
+        career: "Workplace disagreements, poor collaboration, or feeling undervalued.",
+        feelings: "Someone may not be willing to put in the effort needed to develop the connection.",
+        advice: "Look at whether everyone involved is contributing fairly. You cannot build something alone."
+    }
+},
+{
+    id: "four-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Four",
+    name: "Four of Pentacles",
+    upright: {
+        general: "Security, saving, control, possessiveness, and protecting what you have.",
+        love: "Fear of vulnerability, possessiveness, or holding tightly onto a relationship.",
+        career: "Financial security, saving money, protecting your position, or being cautious with resources.",
+        feelings: "Someone may have feelings but be afraid to open up or lose control.",
+        advice: "Protect what matters to you, but do not let fear prevent growth or emotional connection."
+    },
+    reversed: {
+        general: "Releasing control, generosity, financial insecurity, or learning to let go.",
+        love: "Becoming more emotionally open or releasing possessiveness and unhealthy attachment.",
+        career: "Taking financial risks, spending too much, or becoming more flexible professionally.",
+        feelings: "Someone may be trying to let go of emotional defenses or attachment.",
+        advice: "Find a healthy balance between security and allowing life to change."
+    }
+},
+{
+    id: "five-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Five",
+    name: "Five of Pentacles",
+    upright: {
+        general: "Financial hardship, insecurity, loneliness, rejection, or feeling unsupported.",
+        love: "Feeling neglected, emotionally abandoned, or unsupported in a relationship.",
+        career: "Financial difficulties, job insecurity, unemployment, or feeling excluded at work.",
+        feelings: "Someone may feel lonely, rejected, or afraid that they are not enough for you.",
+        advice: "Do not isolate yourself when things become difficult. Accept support and remember that setbacks are temporary."
+    },
+    reversed: {
+        general: "Recovery, improvement, finding support, and gradually moving out of a difficult period.",
+        love: "Rebuilding emotional security, reconnecting, or healing feelings of rejection.",
+        career: "Financial recovery, finding new opportunities, or improving a difficult work situation.",
+        feelings: "Someone may be overcoming insecurity and becoming more hopeful about the connection.",
+        advice: "Recognize the progress you have made and allow yourself to accept help."
+    }
+},
+{
+    id: "six-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Six",
+    name: "Six of Pentacles",
+    upright: {
+        general: "Generosity, giving and receiving, fairness, support, and balanced exchanges.",
+        love: "A relationship built on mutual care, generosity, and equal effort.",
+        career: "Financial assistance, recognition, fair compensation, or receiving support from others.",
+        feelings: "Someone may genuinely want to support you and show affection through helpful actions.",
+        advice: "Give generously, but make sure you also allow yourself to receive. Healthy exchanges require balance."
+    },
+    reversed: {
+        general: "Unequal exchanges, strings attached, selfishness, or giving more than you receive.",
+        love: "One-sided affection, unequal effort, or someone using generosity to gain control.",
+        career: "Unfair pay, workplace favoritism, or feeling that your contributions are not valued.",
+        feelings: "Someone may enjoy receiving attention without offering the same emotional effort.",
+        advice: "Notice where energy is being exchanged unfairly. Generosity should not become exploitation."
+    }
+},
+{
+    id: "seven-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Seven",
+    name: "Seven of Pentacles",
+    upright: {
+        general: "Patience, long-term investment, progress, reflection, and waiting for results.",
+        love: "Taking time to evaluate whether a relationship is growing and has long-term potential.",
+        career: "Working toward long-term goals, developing skills, and waiting for professional results.",
+        feelings: "Someone may be considering whether the connection is worth investing more time and energy in.",
+        advice: "Be patient with your progress. Meaningful results often take time and consistent effort."
+    },
+    reversed: {
+        general: "Impatience, frustration, poor investments, or questioning whether your efforts are worthwhile.",
+        love: "Feeling that a relationship is not progressing or that you are investing more than the other person.",
+        career: "Slow progress, disappointing results, or spending time on goals that no longer serve you.",
+        feelings: "Someone may be unsure whether they want to continue investing in the connection.",
+        advice: "Review your efforts honestly. Decide whether to keep investing or redirect your energy."
+    }
+},
+{
+    id: "eight-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Eight",
+    name: "Eight of Pentacles",
+    upright: {
+        general: "Dedication, discipline, craftsmanship, practice, and improving through consistent effort.",
+        love: "Working on a relationship, learning to communicate better, and showing love through consistent actions.",
+        career: "Studying, training, developing technical skills, or becoming highly skilled through practice.",
+        feelings: "Someone may be willing to put effort into understanding you and developing the connection.",
+        advice: "Keep practicing and improving. Small consistent actions create meaningful results."
+    },
+    reversed: {
+        general: "Lack of motivation, perfectionism, careless work, or refusing to improve.",
+        love: "Neglecting a relationship, failing to put in effort, or expecting things to improve without action.",
+        career: "Poor attention to detail, lack of progress, or feeling unmotivated in your work.",
+        feelings: "Someone may be interested but unwilling to invest the effort required.",
+        advice: "Focus on quality rather than perfection. Identify where you need to put in more effort."
+    }
+},
+{
+    id: "nine-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Nine",
+    name: "Nine of Pentacles",
+    upright: {
+        general: "Independence, self-confidence, financial security, personal achievement, and enjoying your success.",
+        love: "Being comfortable alone, knowing your worth, and choosing a relationship rather than needing one.",
+        career: "Professional success, financial independence, recognition, and enjoying the rewards of your work.",
+        feelings: "Someone may admire your confidence and independence, or see you as someone with high standards.",
+        advice: "Celebrate your achievements and remember that your worth does not depend on someone else's approval."
+    },
+    reversed: {
+        general: "Financial dependence, insecurity, overindulgence, or relying too heavily on external validation.",
+        love: "Losing independence in a relationship or staying with someone out of fear of being alone.",
+        career: "Financial insecurity, overspending, or feeling that your achievements are not enough.",
+        feelings: "Someone may feel insecure around you or depend too much on your attention for validation.",
+        advice: "Rebuild your confidence and independence. Do not sacrifice your values to feel secure."
+    }
+},
+{
+    id: "ten-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Ten",
+    name: "Ten of Pentacles",
+    upright: {
+        general: "Long-term stability, family, legacy, prosperity, and building something that lasts.",
+        love: "Long-term commitment, shared values, family life, and creating a secure future together.",
+        career: "Financial success, a stable career, long-term investments, or building a lasting professional legacy.",
+        feelings: "Someone may see long-term potential with you and imagine a stable future together.",
+        advice: "Think about the future you want to build. Focus on choices that create lasting security."
+    },
+    reversed: {
+        general: "Family conflict, unstable foundations, financial disputes, or uncertainty about long-term security.",
+        love: "Disagreements about commitment, family expectations, or different visions for the future.",
+        career: "Financial instability, workplace uncertainty, or problems involving a family business.",
+        feelings: "Someone may be uncertain about long-term commitment or worried about practical differences.",
+        advice: "Do not assume that appearances equal stability. Build a foundation that genuinely supports you."
+    }
+},
+{
+    id: "page-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Page",
+    name: "Page of Pentacles",
+    upright: {
+        general: "New learning opportunities, ambition, practical planning, and the beginning of something promising.",
+        love: "A new romantic interest developing slowly or someone wanting to build a genuine connection.",
+        career: "Starting a course, apprenticeship, degree, job, or practical learning journey.",
+        feelings: "Someone may be interested in you but wants to take things slowly and carefully.",
+        advice: "Stay curious and turn your ideas into practical plans. Be willing to learn."
+    },
+    reversed: {
+        general: "Procrastination, lack of planning, missed opportunities, or unrealistic expectations.",
+        love: "Immaturity, inconsistent effort, or a connection that is not developing as expected.",
+        career: "Lack of motivation, poor preparation, or failing to follow through on educational goals.",
+        feelings: "Someone may be interested but lack the maturity or confidence to act on it.",
+        advice: "Stop waiting for the perfect moment. Make a realistic plan and take the first step."
+    }
+},
+{
+    id: "knight-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Knight",
+    name: "Knight of Pentacles",
+    upright: {
+        general: "Reliability, patience, responsibility, consistency, and steady progress.",
+        love: "A dependable relationship that develops slowly through trust and consistent actions.",
+        career: "Hard work, dedication, reliability, and making gradual progress toward professional goals.",
+        feelings: "Someone may have serious intentions but prefer to show affection through actions rather than words.",
+        advice: "Stay consistent and do not underestimate slow progress. Reliability creates lasting results."
+    },
+    reversed: {
+        general: "Stagnation, stubbornness, boredom, or becoming too focused on routine.",
+        love: "A relationship feeling stuck, a lack of excitement, or someone refusing to make progress.",
+        career: "Lack of motivation, repetitive work, or being unwilling to adapt to new opportunities.",
+        feelings: "Someone may care but be passive, emotionally unavailable, or unwilling to make an effort.",
+        advice: "Consistency is valuable, but do not confuse it with refusing to change."
+    }
+},
+{
+    id: "queen-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "Queen",
+    name: "Queen of Pentacles",
+    upright: {
+        general: "Nurturing, practicality, abundance, generosity, and creating a comfortable and secure life.",
+        love: "A caring, dependable relationship where affection is shown through support and everyday actions.",
+        career: "Professional competence, financial responsibility, and creating a stable work environment.",
+        feelings: "Someone may feel safe and comfortable around you and appreciate your caring nature.",
+        advice: "Look after your own needs while creating stability for the people and things you value."
+    },
+    reversed: {
+        general: "Neglecting yourself, insecurity, overdependence, or struggling to balance responsibilities.",
+        love: "Giving too much in a relationship, becoming controlling, or neglecting your own emotional needs.",
+        career: "Work-life imbalance, financial disorganization, or taking on too much responsibility.",
+        feelings: "Someone may feel insecure or depend on you for comfort without offering equal support.",
+        advice: "Care for yourself as much as you care for others. Your needs deserve attention too."
+    }
+},
+{
+    id: "king-of-pentacles",
+    arcana: "minor",
+    suit: "Pentacles",
+    rank: "King",
+    name: "King of Pentacles",
+    upright: {
+        general: "Wealth, stability, success, security, discipline, and responsible leadership.",
+        love: "A loyal, committed relationship focused on trust, security, and building a future together.",
+        career: "Financial success, business leadership, professional achievement, and long-term security.",
+        feelings: "Someone may see you as a serious long-term partner and want to provide stability.",
+        advice: "Be responsible with your resources and focus on building sustainable success."
+    },
+    reversed: {
+        general: "Greed, materialism, financial irresponsibility, or using power and money to control others.",
+        love: "Possessiveness, controlling behavior, or prioritizing material security over emotional connection.",
+        career: "Poor financial decisions, misuse of authority, or becoming overly focused on status.",
+        feelings: "Someone may be controlling, emotionally unavailable, or more focused on security than genuine connection.",
+        advice: "Do not measure success only through money or status. Build a life that is secure and meaningful."
+    }
+}
 ];
 
 
