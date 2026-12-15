@@ -240,15 +240,6 @@ const tarotCards = [
         reversed: "Lack of closure, unfinished goals and delays."
     }
 ];
-const allTarotCards = [
-    ...tarotCards.map(card => ({
-        ...card,
-        id: "major-" + card.number,
-        arcana: "major",
-        suit: "Major Arcana"
-    })),
-    ...minorArcanaCards
-];
 
 /* =========================
    TAROT CARD IMAGES
@@ -293,6 +284,16 @@ allTarotCards.forEach(function(card) {
         card.image = originalCard.image;
     }
 });
+const allTarotCards = [
+    ...tarotCards.map(card => ({
+        ...card,
+        id: "major-" + card.number,
+        arcana: "major",
+        suit: "Major Arcana"
+    })),
+    ...minorArcanaCards
+];
+
 /* =========================
    5. DISPLAY TAROT LIBRARY
 ========================= */
