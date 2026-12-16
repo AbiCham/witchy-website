@@ -899,3 +899,132 @@ document.getElementById("tarot-studio-button").addEventListener("click", functio
     `;
 
 });
+
+// TAROT SPREAD DEFINITIONS
+
+const tarotSpreads = {
+
+    "one-card": {
+        description: "A simple card for daily guidance.",
+        positions: ["Your Message"]
+    },
+
+    "past-present-future": {
+        description: "Explore how your past connects to your present and future.",
+        positions: ["Past", "Present", "Future"]
+    },
+
+    "love": {
+        description: "Explore your love life, challenges and romantic possibilities.",
+        positions: [
+            "Your Current Love Life",
+            "Past Relationship Influences",
+            "What You Need to Address",
+            "What You Need to Develop",
+            "Likely Outcome"
+        ]
+    },
+
+    "career": {
+        description: "Explore your professional path and opportunities.",
+        positions: [
+            "Current Career Situation",
+            "Your Strengths",
+            "Your Challenges",
+            "New Opportunities",
+            "Career Advice"
+        ]
+    },
+
+    "decision": {
+        description: "Explore the possible paths ahead.",
+        positions: [
+            "Your Current Situation",
+            "Option A",
+            "Option A – Possible Outcome",
+            "Option B",
+            "Option B – Possible Outcome"
+        ]
+    },
+
+    "six-month": {
+        description: "Explore the energy and themes of the next six months.",
+        positions: [
+            "Month 1",
+            "Month 2",
+            "Month 3",
+            "Month 4",
+            "Month 5",
+            "Month 6",
+            "Overall Outcome"
+        ]
+    }
+
+};
+
+
+// CREATE CARD POSITIONS
+
+function updateTarotSpread() {
+
+    const select = document.getElementById("tarot-spread-select");
+
+    if (!select) return;
+
+    const spread = tarotSpreads[select.value];
+
+    const area = document.getElementById("tarot-spread-description");
+
+    area.innerHTML = `
+        <p>${spread.description}</p>
+
+        <div class="tarot-card-inputs">
+
+            ${spread.positions.map(function(position, index) {
+
+                return `
+                    <div class="tarot-position">
+
+                        <h4>${index + 1}. ${position}</h4>
+
+                        <input
+                            type="text"
+                            class="tarot-card-name"
+                            data-position="${index}"
+                            placeholder="Search or type a card name..."
+                            list="tarot-card-suggestions"
+                        >
+
+                        <select class="tarot-card-orientation">
+                            <option value="upright">Upright</option>
+                            <option value="reversed">Reversed</option>
+                        </select>
+
+                    </div>
+                `;
+
+            }).join("")}
+
+        </div>
+    `;
+
+    const datalist = document.createElement("datalist");
+    datalist.id = "tarot-card-suggestions";
+
+    datalist.innerHTML = allTarotCards.map(function(card) {
+        return `<option value="${card.name}"></option>`;
+    }).join("");
+
+    area.appendChild(datalist);
+}
+
+
+// SPREAD SELECTOR EVENT
+
+document.addEventListener("change", function(event) {
+
+    if (event.target.id === "tarot-spread-select") {
+        updateTarotSpread();
+    }
+
+});
