@@ -1245,5 +1245,100 @@ const minorArcanaCards = [
 }
 ];
 
+const minorArcanaImageFiles = {
+    "ace-of-cups": "Cups01.jpg",
+    "two-of-cups": "Cups02.jpg",
+    "three-of-cups": "Cups03.jpg",
+    "four-of-cups": "Cups04.jpg",
+    "five-of-cups": "Cups05.jpg",
+    "six-of-cups": "Cups06.jpg",
+    "seven-of-cups": "Cups07.jpg",
+    "eight-of-cups": "Cups08.jpg",
+    "nine-of-cups": "Cups09.jpg",
+    "ten-of-cups": "Cups10.jpg",
+    "page-of-cups": "Cups11.jpg",
+    "knight-of-cups": "Cups12.jpg",
+    "queen-of-cups": "Cups13.jpg",
+    "king-of-cups": "Cups14.jpg",
+
+    "ace-of-wands": "Wands01.jpg",
+    "two-of-wands": "Wands02.jpg",
+    "three-of-wands": "Wands03.jpg",
+    "four-of-wands": "Wands04.jpg",
+    "five-of-wands": "Wands05.jpg",
+    "six-of-wands": "Wands06.jpg",
+    "seven-of-wands": "Wands07.jpg",
+    "eight-of-wands": "Wands08.jpg",
+    "nine-of-wands": "Wands09.jpg",
+    "ten-of-wands": "Wands10.jpg",
+    "page-of-wands": "Wands11.jpg",
+    "knight-of-wands": "Wands12.jpg",
+    "queen-of-wands": "Wands13.jpg",
+    "king-of-wands": "Wands14.jpg",
+
+    "ace-of-swords": "Swords01.jpg",
+    "two-of-swords": "Swords02.jpg",
+    "three-of-swords": "Swords03.jpg",
+    "four-of-swords": "Swords04.jpg",
+    "five-of-swords": "Swords05.jpg",
+    "six-of-swords": "Swords06.jpg",
+    "seven-of-swords": "Swords07.jpg",
+    "eight-of-swords": "Swords08.jpg",
+    "nine-of-swords": "Swords09.jpg",
+    "ten-of-swords": "Swords10.jpg",
+    "page-of-swords": "Swords11.jpg",
+    "knight-of-swords": "Swords12.jpg",
+    "queen-of-swords": "Swords13.jpg",
+    "king-of-swords": "Swords14.jpg",
+
+    "ace-of-pentacles": "Pents01.jpg",
+    "two-of-pentacles": "Pents02.jpg",
+    "three-of-pentacles": "Pents03.jpg",
+    "four-of-pentacles": "Pents04.jpg",
+    "five-of-pentacles": "Pents05.jpg",
+    "six-of-pentacles": "Pents06.jpg",
+    "seven-of-pentacles": "Pents07.jpg",
+    "eight-of-pentacles": "Pents08.jpg",
+    "nine-of-pentacles": "Pents09.jpg",
+    "ten-of-pentacles": "Pents10.jpg",
+    "page-of-pentacles": "Pents11.jpg",
+    "knight-of-pentacles": "Pents12.jpg",
+    "queen-of-pentacles": "Pents13.jpg",
+    "king-of-pentacles": "Pents14.jpg"
+};
+
+const tarotSuitPrefixes = {
+    "Cups": "Cups",
+    "Wands": "Wands",
+    "Swords": "Swords",
+    "Pentacles": "Pents"
+};
+
+const tarotRankNumbers = {
+    "Ace": "01",
+    "Two": "02",
+    "Three": "03",
+    "Four": "04",
+    "Five": "05",
+    "Six": "06",
+    "Seven": "07",
+    "Eight": "08",
+    "Nine": "09",
+    "Ten": "10",
+    "Page": "11",
+    "Knight": "12",
+    "Queen": "13",
+    "King": "14"
+};
+
+minorArcanaCards.forEach(function(card) {
+    const suitPrefix = tarotSuitPrefixes[card.suit];
+    const rankNumber = tarotRankNumbers[card.rank];
+
+    card.image =
+        "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/rider-waite/720px/" +
+        suitPrefix + rankNumber + ".jpg";
+});
+
 
 
