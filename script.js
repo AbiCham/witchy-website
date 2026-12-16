@@ -660,19 +660,27 @@ function showTarotLibrary(searchTerm = "") {
 
         });
 
-    document.querySelectorAll(".tarot-card")
-        .forEach(function(button) {
+    
+document.querySelectorAll(".tarot-card")
+    .forEach(function(button) {
+        button.addEventListener("click", function() {
+            selectedTarotCard = this.dataset.cardId;
+            tarotOrientation = "upright";
+            showTarotDetails();
 
-            button.addEventListener("click", function() {
+            setTimeout(function() {
+                const details = document.getElementById("tarot-details");
 
-                selectedTarotCard = this.dataset.cardId;
-
-                tarotOrientation = "upright";
-
-                showTarotDetails();
-
-            });
-
+                if (details) {
+                    details.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            }, 100);
+        });
+    });
+    
         });
 
 }

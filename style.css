@@ -655,4 +655,6 @@ footer {
         height: 145px;
     }
 }
- 
+#tarot-details {
+    scroll-margin-top: 30px;
+} 
