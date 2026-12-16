@@ -509,34 +509,34 @@ const tarotCards = [
 ========================= */
 
 const tarotImageFiles = [
-    "00 Fool.png",
-    "01 Magician.png",
-    "02 High Priestess.png",
-    "03 Empress.png",
-    "04 Emperor.png",
-    "05 Hierophant.png",
-    "06 Lovers.png",
-    "07 Chariot.png",
-    "08 Strength.png",
-    "09 Hermit.png",
-    "10 Wheel of Fortune.png",
-    "11 Justice.png",
-    "12 Hanged Man.png",
-    "13 Death.png",
-    "14 Temperance.png",
-    "15 Devil.png",
-    "16 The Tower.png",
-    "17 Star.png",
-    "18 Moon.png",
-    "19 Sun.png",
-    "20 Judgement.png",
-    "21 World.png"
+    "00_Fool.jpg",
+    "01_Magician.jpg",
+    "02_High_Priestess.jpg",
+    "03_Empress.jpg",
+    "04_Emperor.jpg",
+    "05_Hierophant.jpg",
+    "06_Lovers.jpg",
+    "07_Chariot.jpg",
+    "08_Strength.jpg",
+    "09_Hermit.jpg",
+    "10_Wheel_of_Fortune.jpg",
+    "11_Justice.jpg",
+    "12_Hanged_Man.jpg",
+    "13_Death.jpg",
+    "14_Temperance.jpg",
+    "15_Devil.jpg",
+    "16_Tower.jpg",
+    "17_Star.jpg",
+    "18_Moon.jpg",
+    "19_Sun.jpg",
+    "20_Judgement.jpg",
+    "21_World.jpg"
 ];
 
 tarotCards.forEach(function(card) {
     card.image =
-        "https://commons.wikimedia.org/wiki/Special:FilePath/" +
-        encodeURIComponent(tarotImageFiles[card.number]);
+        "https://raw.githubusercontent.com/mixvlad/TarotCards/main/tarot/rider-waite/720px/" +
+        tarotImageFiles[card.number];
 });
 
 const allTarotCards = [
@@ -680,7 +680,7 @@ document.querySelectorAll(".tarot-card")
             }, 100);
         });
     });
-    
+
         });
 
 }
