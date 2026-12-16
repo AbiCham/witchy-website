@@ -661,27 +661,26 @@ function showTarotLibrary(searchTerm = "") {
         });
 
     
-document.querySelectorAll(".tarot-card")
-    .forEach(function(button) {
-        button.addEventListener("click", function() {
-            selectedTarotCard = this.dataset.cardId;
-            tarotOrientation = "upright";
-            showTarotDetails();
 
-            setTimeout(function() {
-                const details = document.getElementById("tarot-details");
+document.querySelectorAll(".tarot-card").forEach(function(button) {
+    button.addEventListener("click", function() {
+        selectedTarotCard = this.dataset.cardId;
+        tarotOrientation = "upright";
 
-                if (details) {
-                    details.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start"
-                    });
-                }
-            }, 100);
-        });
+        showTarotDetails();
+
+        setTimeout(function() {
+            const details = document.getElementById("tarot-details");
+
+            if (details) {
+                details.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }, 100);
     });
-
-
+});
 }
 
 
