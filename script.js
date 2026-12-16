@@ -805,10 +805,17 @@ tabs.forEach(function(tab) {
         tab.classList.add("active");
 
         if (category === "tarot") {
-            showTarotLibrary();
-            return;
-        }
 
+    document.getElementById("tarot-submenu").style.display = "flex";
+
+    document.getElementById("tarot-library-button").classList.add("active");
+    document.getElementById("tarot-studio-button").classList.remove("active");
+
+    showTarotLibrary();
+
+    return;
+}
+document.getElementById("tarot-submenu").style.display = "none";
         content.innerHTML = `
             <h3>${selected.title}</h3>
 
