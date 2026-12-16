@@ -839,3 +839,40 @@ document.getElementById("tarot-submenu").style.display = "none";
 
 });
 console.log(minorArcanaCards[0].upright);
+// TAROT READING STUDIO
+
+document.getElementById("tarot-library-button").addEventListener("click", function() {
+
+    this.classList.add("active");
+    document.getElementById("tarot-studio-button").classList.remove("active");
+
+    showTarotLibrary();
+
+});
+
+
+document.getElementById("tarot-studio-button").addEventListener("click", function() {
+
+    this.classList.add("active");
+    document.getElementById("tarot-library-button").classList.remove("active");
+
+    content.innerHTML = `
+        <div class="tarot-studio">
+
+            <h3>🔮 Tarot Reading Studio</h3>
+
+            <p>
+                Welcome to your personal reading space.
+                Choose a spread, enter your cards and discover their meanings.
+            </p>
+
+            <div id="tarot-spread-area">
+
+                <h4>Your readings will begin here ✨</h4>
+
+            </div>
+
+        </div>
+    `;
+
+});
