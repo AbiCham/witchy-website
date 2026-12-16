@@ -868,10 +868,33 @@ document.getElementById("tarot-studio-button").addEventListener("click", functio
 
             <div id="tarot-spread-area">
 
-                <h4>Your readings will begin here ✨</h4>
+    <h4>Choose Your Spread ✨</h4>
 
-            </div>
+    <label for="tarot-spread-select">Reading Type</label>
 
+    <select id="tarot-spread-select">
+
+        <option value="one-card">One Card</option>
+
+        <option value="past-present-future">Past, Present & Future</option>
+
+        <option value="love">Love Reading</option>
+
+        <option value="career">Career Reading</option>
+
+        <option value="decision">Decision Making</option>
+
+        <option value="six-month">Six-Month Spread</option>
+
+    </select>
+
+    <div id="tarot-spread-description">
+
+        <p>A simple reading for guidance and reflection.</p>
+
+    </div>
+
+</div>
         </div>
     `;
 
