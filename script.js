@@ -681,7 +681,6 @@ document.querySelectorAll(".tarot-card")
         });
     });
 
-        });
 
 }
 
